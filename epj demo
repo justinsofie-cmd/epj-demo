@@ -1,0 +1,105 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EPJ Demo</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    button { margin: 2px; }
+    .akut { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h2>EPJ System</h2>
+
+<button onclick="show('overview')">Overblik</button>
+<button onclick="show('ref')">Henvisning</button>
+<button onclick="show('log')">Log</button>
+
+<div id="overview">
+  <h3>Patient</h3>
+  CPR: <input id="cpr" oninput="validate()" />
+  <span id="cprErr" style="color:red"></span>
+  <p>Navn: Tinna Jensen</p>
+  <p>Alder: 52</p>
+</div>
+
+<div id="ref" style="display:none">
+  <h3>Henvisning</h3>
+
+  Prioritet:
+  <select id="prio" onchange="checkAkut()">
+    <option></option>
+    <option value="akut">Akut</option>
+    <option value="planlagt">Planlagt</option>
+  </select>
+  <span id="akut"></span>
+
+  <br><br>
+
+  Hospital:
+  <input id="hospital" />
+
+  <br><br>
+
+  Problemstilling:<br>
+  <textarea></textarea>
+
+  <br><br>
+
+  Brug for følgeperson:
+  <button onclick="setFollow(true)">Ja</button>
+  <button onclick="setFollow(false)">Nej</button>
+  <span id="follow"></span>
+
+  <br><br>
+
+  Begrundelse:<br>
+  <textarea id="reason"></textarea>
+
+  <br><br>
+
+  <button onclick="send()">Send henvisning</button>
+</div>
+
+<div id="log" style="display:none">
+  <h3>Log</h3>
+  <div id="logs"></div>
+</div>
+
+<script>
+function show(tab){
+  document.getElementById('overview').style.display='none';
+  document.getElementById('ref').style.display='none';
+  document.getElementById('log').style.display='none';
+  document.getElementById(tab).style.display='block';
+}
+
+function validate(){
+  let cpr = document.getElementById('cpr').value;
+  document.getElementById('cprErr').innerText = cpr.length===10 ? '' : 'Ugyldig';
+}
+
+function checkAkut(){
+  let v = document.getElementById('prio').value;
+  document.getElementById('akut').innerHTML = v==='akut' ? '<span class=\"akut\">AKUT</span>' : '';
+}
+
+function setFollow(v){
+  document.getElementById('follow').innerText = v ? 'Ja' : 'Nej';
+}
+
+function send(){
+  let h = document.getElementById('hospital').value;
+  let r = document.getElementById('reason').value;
+  if(!h || !r){ alert('Udfyld felter'); return; }
+
+  let log = document.getElementById('logs');
+  log.innerHTML += '<div>Henvisning sendt ' + new Date().toLocaleString() + '</div>';
+  alert('Sendt!');
+}
+</script>
+
+</body>
+</html>
